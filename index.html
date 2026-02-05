@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <title>Feira Maps - Encontre feiras próximas a você</title>
+  <link rel="icon" href="assets/img/logo.png" type="image/x-icon">
+</head>
+
+<body>
+  <!-- CABEÇALHO -->
+  <header class="navbar">
+
+    <!-- BLOCO ESQUERDA (LOGO) -->
+    <div class="nav-left"><a href="index.html">FeiraMaps</a></div>
+
+    <!-- BARRA DE PESQUISA -->
+    <div class="nav-search">
+      <div class="search-box">
+        <i class="fa fa-search"></i>
+        <input type="text" id="search-input" placeholder="Buscar eventos, categorias ou locais...">
+        <button class="search-btn" id="search-btn">Procurar</button>
+      </div>
+    </div>
+
+    <!-- LINKS CENTRAIS -->
+    <div class="nav-center">
+      <a href="cadastrar-feira.html">Cadastrar feira</a>
+      <a href="cadastros.html">Feiras cadastradas</a>
+      <a href="sobre-nos.html">Sobre nós</a>
+    </div>
+
+    <!-- BOTÃO DIREITA (MENU + USUÁRIO) -->
+    <div class="nav-right">
+      <a href="login.html">
+        <div class="pill-btn">
+          <img src="assets/icons/menu-default.svg" alt="Usuário" style="width:16px; height:16px;">
+          <div class="user-icon">
+            <img src="assets/icons/user.svg" alt="Usuário" style="width:16px; height:16px;">
+          </div>
+        </div>
+      </a>
+    </div>
+
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="container main-grid">
+    <!-- COLUNA ESQUERDA: Filtros + lista de feiras -->
+    <section id="busca" class="panel left-panel" aria-labelledby="feiras-heading">
+      <div class="panel__top">
+        <!-- Abas para alternar entre Feiras e Eventos -->
+        <div class="pills" role="tablist">
+          <button class="pill pill--active" role="tab" aria-selected="true">Feiras</button>
+          <button class="pill" role="tab" aria-selected="false">Eventos</button>
+        </div>
+
+        <!-- Filtros de localização -->
+        <div class="controls">
+          <div class="control-group">
+            <div class="control control-search">
+              <label for="local">Local</label>
+              <input class="search__input" id="local" type="text" placeholder="Ex: Centro, Vila Mariana">
+            </div>
+            <div class="control control--small">
+              <label for="raio">Raio (km)</label>
+              <input class="search__input" id="raio" type="number" min="1" max="50" value="5">
+            </div>
+          </div>
+
+          <!-- Filtros de dias da semana -->
+          <div class="cadastro-schedule-grid">
+            <div><input class="checkbox-default" type="checkbox" id="seg" name="dias[]" value="segunda"><label
+                for="seg">Segunda-feira</label></div>
+            <div><input class="checkbox-default" type="checkbox" id="ter" name="dias[]" value="terca"><label
+                for="ter">Terça-feira</label></div>
+            <div><input class="checkbox-default" type="checkbox" id="qua" name="dias[]" value="quarta"><label
+                for="qua">Quarta-feira</label></div>
+            <div><input class="checkbox-default" type="checkbox" id="qui" name="dias[]" value="quinta"><label
+                for="qui">Quinta-feira</label></div>
+            <div><input class="checkbox-default" type="checkbox" id="sex" name="dias[]" value="sexta"><label
+                for="sex">Sexta-feira</label></div>
+            <div><input class="checkbox-default" type="checkbox" id="sab" name="dias[]" value="sabado"><label
+                for="sab">Sábado</label></div>
+            <div><input class="checkbox-default" type="checkbox" id="dom" name="dias[]" value="domingo"><label
+                for="dom">Domingo</label></div>
+          </div>
+
+          <div class="control control--small">
+            <button class="btn-primary" role="tab">Buscar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de feiras -->
+      <div class="panel__list">
+        <div class="list-header">
+          <h2 id="feiras-heading">Feiras encontradas</h2>
+          <span class="badge">5</span>
+        </div>
+        <div class="cards">
+          <!-- Card de exemplo (deve ser gerado dinamicamente) -->
+          <article class="card" role="article">
+            <div class="card__img">
+              <img src="assets/img/feiras-cadastradas/feira_1.jpeg" alt="Feira da Praça Central">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Feira da Praça Central</h3>
+              <p class="card__meta">📍 Rua das Palmeiras, 120 - Centro</p>
+              <p class="card__meta">⏰ Seg a Sex • 08:00 - 13:00</p>
+
+              <!-- Overlay com informações adicionais -->
+              <div class="card__overlay">
+                <p>Horário: Seg a Sex • 08:00 - 13:00</p>
+                <p>Produtos: Hortifruti, Orgânicos</p>
+                <p>Contato: (11) 98765-4321</p>
+                <button class="btn-search">Ver no mapa</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cards adicionais (normalmente gerados dinamicamente) -->
+          <article class="card" role="article">
+            <div class="card__img">
+              <img src="assets/img/feiras-cadastradas/feira_2.jpg" alt="Feira do Bairro Jardim">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Feira do Bairro Jardim</h3>
+              <p class="card__meta">📍 Av. das Flores, 350 - Jardim</p>
+              <p class="card__meta">⏰ Ter e Qui • 07:00 - 12:00</p>
+
+              <div class="card__overlay">
+                <p>Horário: Ter e Qui • 07:00 - 12:00</p>
+                <p>Produtos: Hortifruti, Artesanato</p>
+                <p>Contato: (11) 91234-5678</p>
+                <button class="btn-search">Ver no mapa</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" role="article">
+            <div class="card__img">
+              <img src="assets/img/feiras-cadastradas/feira_3.jpg" alt="Feira Orgânica Saúde">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Feira Orgânica Saúde</h3>
+              <p class="card__meta">📍 Praça da Saúde, 55 - Centro</p>
+              <p class="card__meta">⏰ Sáb • 06:00 - 13:00</p>
+
+              <div class="card__overlay">
+                <p>Horário: Sábado • 06:00 - 13:00</p>
+                <p>Produtos: Orgânicos, Produtos naturais</p>
+                <p>Contato: (11) 99876-5432</p>
+                <button class="btn-search">Ver no mapa</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" role="article">
+            <div class="card__img">
+              <img src="assets/img/feiras-cadastradas/feira_4.jpg" alt="Feira do Bairro Jardim">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Feira do Bairro Jardim</h3>
+              <p class="card__meta">📍 Av. das Flores, 350 - Jardim</p>
+              <p class="card__meta">⏰ Ter e Qui • 07:00 - 12:00</p>
+
+              <div class="card__overlay">
+                <p>Horário: Ter e Qui • 07:00 - 12:00</p>
+                <p>Produtos: Hortifruti, Artesanato</p>
+                <p>Contato: (11) 91234-5678</p>
+                <button class="btn-search">Ver no mapa</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" role="article">
+            <div class="card__img">
+              <img src="assets/img/feiras-cadastradas/feira_5.jpg" alt="Feira do Bairro Jardim">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Feira do Bairro Jardim</h3>
+              <p class="card__meta">📍 Av. das Flores, 350 - Jardim</p>
+              <p class="card__meta">⏰ Ter e Qui • 07:00 - 12:00</p>
+
+              <div class="card__overlay">
+                <p>Horário: Ter e Qui • 07:00 - 12:00</p>
+                <p>Produtos: Hortifruti, Artesanato</p>
+                <p>Contato: (11) 91234-5678</p>
+                <button class="btn-search">Ver no mapa</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUNA DIREITA: Mapa -->
+    <aside id="mapa" class="panel map-panel" aria-label="Mapa de feiras">
+      <div class="map-header">
+        <h2>Mapa</h2>
+      </div>
+      <div class="map-frame">
+        <img src="assets/img/mapa.png" alt="Mapa do centro de São Paulo">
+      </div>
+    </aside>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <p>© <span id="ano">2025</span> Feira Maps - Todos os direitos reservados</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>

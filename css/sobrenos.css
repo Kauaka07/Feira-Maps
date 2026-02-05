@@ -1,0 +1,79 @@
+
+    body {
+      background-color: #FFF8E7;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #fff;
+      padding: 10px 40px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 60px auto;
+      background-color: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      padding: 40px 60px;
+    }
+
+    .container h2 {
+      color: #FF5722;
+      font-size: 2rem;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .descricao-site {
+      text-align: center;
+      font-size: 1.5rem;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .projeto-info {
+      background-color: #FFF2E6;
+      border: 1px solid #FF5722;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 40px;
+    }
+
+    .projeto-info h3 {
+      color: #FF5722;
+      margin-bottom: 10px;
+    }
+
+    .integrantes {
+      text-align: center;
+    }
+
+    .integrantes h3 {
+      color: #FF5722;
+      margin-bottom: 20px;
+    }
+
+    .lista-integrantes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .lista-integrantes li {
+      background-color: #FFF2E6;
+      border: 1px solid #FF5722;
+      border-radius: 12px;
+      padding: 10px;
+      font-weight: 500;
+    }
+

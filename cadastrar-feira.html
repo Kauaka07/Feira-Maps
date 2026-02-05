@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://unpkg.com/imask"></script>
+    <script src="js/main.js" defer></script>
+    <link rel="stylesheet" href="css/style.css">
+    <title>Feira Maps - Cadastro de Feira</title>
+    <link rel="icon" href="assets/img/logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <!-- CABEÇALHO -->
+    <header class="navbar">
+
+        <!-- BLOCO ESQUERDA (LOGO) -->
+        <div class="nav-left"><a href="index.html">FeiraMaps</a></div>
+
+        <!-- BARRA DE PESQUISA -->
+        <div class="nav-search">
+            <div class="search-box">
+                <i class="fa fa-search"></i>
+                <input type="text" id="search-input" placeholder="Buscar eventos, categorias ou locais...">
+                <button class="search-btn" id="search-btn">Procurar</button>
+            </div>
+        </div>
+
+        <!-- LINKS CENTRAIS -->
+        <div class="nav-center">
+            <a href="cadastrar-feira.html">Cadastrar feira</a>
+            <a href="cadastros.html">Feiras cadastradas</a>
+            <a href="sobre-nos.html">Sobre nós</a>
+        </div>
+
+        <!-- BOTÃO DIREITA (MENU + USUÁRIO) -->
+        <div class="nav-right">
+            <a href="login.html">
+                <div class="pill-btn">
+                    <img src="assets/icons/menu-default.svg" alt="Usuário" style="width:16px; height:16px;">
+                    <div class="user-icon">
+                        <img src="assets/icons/user.svg" alt="Usuário" style="width:16px; height:16px;">
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container">
+        <section class="panel__form" id="cadastro">
+            <h2 style="margin-bottom: 2rem;">Cadastrar Nova Feira</h2>
+
+            <form id="cadastroForm" action="#" method="POST" class="cadastro-form">
+                <div class="cadastro-form-wrapper">
+
+                    <!-- ENDEREÇO DA FEIRA -->
+                    <div class="cadastro-form-field-group">
+                        <legend>Endereço da Feira</legend>
+                        <div class="cadastro-endereco-grid">
+                            <div class="cadastro-form-field">
+                                <label for="rua">Rua</label>
+                                <input type="text" id="rua" name="rua" placeholder="Nome da rua" required>
+                            </div>
+
+                            <div class="cadastro-form-field">
+                                <label for="numero">Número</label>
+                                <input type="number" id="numero" name="numero" placeholder="Número" required>
+                            </div>
+
+                            <div class="cadastro-form-field">
+                                <label for="complemento">Complemento (opcional)</label>
+                                <input type="text" id="complemento" name="complemento" placeholder="Ex: Apto 101">
+                            </div>
+
+                            <div class="cadastro-form-field">
+                                <label for="bairro">Bairro</label>
+                                <input type="text" id="bairro" name="bairro" placeholder="Ex: Centro" required>
+                            </div>
+
+                            <div class="cadastro-form-field">
+                                <label for="cidade">Cidade</label>
+                                <input type="text" id="cidade" name="cidade" placeholder="Ex: São Paulo" required>
+                            </div>
+
+                            <div class="cadastro-form-field">
+                                <label for="estado">Estado</label>
+                                <input type="text" id="estado" name="estado" placeholder="Ex: SP" required>
+                            </div>
+
+                            <div class="cadastro-form-field">
+                                <label for="cep">CEP</label>
+                                <input type="text" id="cep" name="cep" placeholder="Ex: 01234-567" required>
+                            </div>
+
+                            <div class="cadastro-form-field">
+                                <label for="contato">Contato</label>
+                                <input type="text" id="contato" name="contato" placeholder="Ex: (11) 98765-4321"
+                                    required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DIAS DE FUNCIONAMENTO -->
+                    <div class="cadastro-form-field-group">
+                        <legend>Dias de funcionamento</legend>
+                        <div class="cadastro-schedule-grid">
+                            <div><input class="checkbox-default" type="checkbox" id="seg" name="dias[]"
+                                    value="segunda"><label for="seg">Segunda-feira</label></div>
+                            <div><input class="checkbox-default" type="checkbox" id="ter" name="dias[]"
+                                    value="terca"><label for="ter">Terça-feira</label></div>
+                            <div><input class="checkbox-default" type="checkbox" id="qua" name="dias[]"
+                                    value="quarta"><label for="qua">Quarta-feira</label></div>
+                            <div><input class="checkbox-default" type="checkbox" id="qui" name="dias[]"
+                                    value="quinta"><label for="qui">Quinta-feira</label></div>
+                            <div><input class="checkbox-default" type="checkbox" id="sex" name="dias[]"
+                                    value="sexta"><label for="sex">Sexta-feira</label></div>
+                            <div><input class="checkbox-default" type="checkbox" id="sab" name="dias[]"
+                                    value="sabado"><label for="sab">Sábado</label></div>
+                            <div><input class="checkbox-default" type="checkbox" id="dom" name="dias[]"
+                                    value="domingo"><label for="dom">Domingo</label></div>
+                        </div>
+                    </div>
+
+                    <!-- CATEGORIAS -->
+                    <div class="cadastro-form-field-group">
+                        <legend>Categorias de Produtos</legend>
+                        <div class="cadastro-categorias-grid">
+                            <div><input class="checkbox-default" type="checkbox" id="hortifruti" name="categorias[]"
+                                    value="hortifruti"><label for="hortifruti">Hortifrúti</label></div>
+                            <div><input class="checkbox-default" type="checkbox" id="carnes_peixes" name="categorias[]"
+                                    value="carnes_peixes"><label for="carnes_peixes">Carnes e peixes</label></div>
+                            <div><input class="checkbox-default" type="checkbox" id="laticinios" name="categorias[]"
+                                    value="laticinios"><label for="laticinios">Laticínios</label></div>
+                            <div><input class="checkbox-default" type="checkbox" id="graos_cereais" name="categorias[]"
+                                    value="graos_cereais"><label for="graos_cereais">Grãos e cereais</label></div>
+                            <div><input class="checkbox-default" type="checkbox" id="temperos_condimentos"
+                                    name="categorias[]" value="temperos_condimentos"><label
+                                    for="temperos_condimentos">Temperos e
+                                    condimentos</label></div>
+                            <div><input class="checkbox-default" type="checkbox" id="produtos_artesanais"
+                                    name="categorias[]" value="produtos_artesanais"><label
+                                    for="produtos_artesanais">Produtos
+                                    artesanais</label></div>
+                            <div><input class="checkbox-default" type="checkbox" id="comidas_prontas"
+                                    name="categorias[]" value="comidas_prontas"><label for="comidas_prontas">Comidas
+                                    Prontas</label></div>
+                            <div><input class="checkbox-default" type="checkbox" id="sucos_naturais" name="categorias[]"
+                                    value="sucos_naturais"><label for="sucos_naturais">Sucos naturais</label></div>
+                            <div><input class="checkbox-default" type="checkbox" id="cafe_cha" name="categorias[]"
+                                    value="cafe_cha"><label for="cafe_cha">Café e chá</label></div>
+                            <div><input class="checkbox-default" type="checkbox" id="bebidas_artesanais"
+                                    name="categorias[]" value="bebidas_artesanais"><label
+                                    for="bebidas_artesanais">Bebidas
+                                    artesanais</label></div>
+                        </div>
+                    </div>
+
+                    <!-- HORÁRIO E FOTO -->
+                    <div class="cadastro-form-field-row horario-row">
+                        <!-- Horário -->
+                        <div class="cadastro-form-field-group" style="flex: 0 0 35%;">
+                            <legend>Horário</legend>
+                            <div class="cadastro-form-field-small">
+                                <label for="horaInicio">Início:</label>
+                                <input id="horaFim" name="horaFim" type="time" step="1800" value="00:00" required>
+                                </select>
+
+                                <label for="horaFim">Término:</label>
+                                <input id="horaFim" name="horaFim" type="time" step="1800" value="00:00" required>
+                            </div>
+                        </div>
+
+                        <!-- Foto da Feira -->
+                        <div class="cadastro-form-field-group" style="flex: 0 0 63%;">
+                            <legend>Foto da Feira</legend>
+                            <div class="cadastro-form-field-image">
+                                <input type="file" id="foto" name="foto" accept="image/*">
+                                <svg width="85" height="85" viewBox="0 0 48 48" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M34.9552 18.0221C34.97 18.022 34.985 18.022 35 18.022C39.9706 18.022 44 22.0588 44 27.0386C44 31.6796 40.5 35.5016 36 36M34.9552 18.0221C34.9848 17.6921 35 17.3579 35 17.0202C35 10.9339 30.0752 6 24 6C18.2465 6 13.5247 10.4253 13.0408 16.0638M34.9552 18.0221C34.7506 20.2952 33.8572 22.3692 32.4856 24.033M13.0408 16.0638C7.96796 16.5475 4 20.8278 4 26.0366C4 30.8834 7.43552 34.9264 12 35.8546M13.0408 16.0638C13.3565 16.0337 13.6765 16.0183 14 16.0183C16.2516 16.0183 18.3295 16.7639 20.001 18.022"
+                                        stroke="#D6D3D1" stroke-width="3" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <path
+                                        d="M24 26V42M24 26C22.5996 26 19.9831 29.9886 19 31M24 26C25.4004 26 28.017 29.9886 29 31"
+                                        stroke="#D6D3D1" stroke-width="3" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BOTÃO DE ENVIO -->
+                    <div class="cadastrar-btn-wrapper">
+                        <button type="submit" class="cadastrar-btn">Cadastrar Feira</button>
+                    </div>
+
+                </div> <!-- Fim cadastro-form-wrapper -->
+            </form>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer" role="contentinfo">
+        <div class="container footer__inner">
+            <p>© <span id="ano">2025</span> Feira Maps - Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

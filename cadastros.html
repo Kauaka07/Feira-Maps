@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cadastro.css">
+    <script src="js/main.js" defer></script>
+    <title>Feira Maps - Feiras Cadastradas</title>
+    <link rel="icon" href="assets/img/logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <!-- CABEÇALHO -->
+    <header class="navbar">
+
+        <!-- BLOCO ESQUERDA (LOGO) -->
+        <div class="nav-left"><a href="index.html">FeiraMaps</a></div>
+
+        <!-- BARRA DE PESQUISA -->
+        <div class="nav-search">
+            <div class="search-box">
+                <i class="fa fa-search"></i>
+                <input type="text" id="search-input" placeholder="Buscar eventos, categorias ou locais...">
+                <button class="search-btn" id="search-btn">Procurar</button>
+            </div>
+        </div>
+
+        <!-- LINKS CENTRAIS -->
+        <div class="nav-center">
+            <a href="cadastrar-feira.html">Cadastrar feira</a>
+            <a href="cadastros.html">Feiras cadastradas</a>
+            <a href="sobre-nos.html">Sobre nós</a>
+        </div>
+
+        <!-- BOTÃO DIREITA (MENU + USUÁRIO) -->
+        <div class="nav-right">
+            <a href="login.html">
+                <div class="pill-btn">
+                    <img src="assets/icons/menu-default.svg" alt="Usuário" style="width:16px; height:16px;">
+                    <div class="user-icon">
+                        <img src="assets/icons/user.svg" alt="Usuário" style="width:16px; height:16px;">
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container">
+        <div class="grid-feiras">
+      
+      <!-- Card da Feira -->
+      <div class="feira-card">
+        <img src="assets/img/feiras-cadastradas/feira_1.jpeg" alt="Feira da Praça Central" class="feira-img">
+        <div class="feira-info">
+          <h2>Feira da Praça Central</h2>
+          <p><strong>Categoria:</strong> Orgânicos</p>
+          <p><strong>Endereço:</strong> Rua das Palmeiras, 120 - centro</p>
+          <p><strong>Dias:</strong> Seg a Sex</p>
+          <p><strong>Horário:</strong> 8h às 13h</p>
+          <div class="card-footer">
+            <button class="btn-detalhes">Ver detalhes</button>
+            <i class="fas fa-heart favorito"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="feira-card">
+        <img src="assets/img/feiras-cadastradas/feira_2.jpg" alt="Feira do Bairro Jardim" class="feira-img">
+        <div class="feira-info">
+          <h2>Feira do Bairro Jardim</h2>
+          <p><strong>Categoria:</strong> Artesanato</p>
+          <p><strong>Endereço:</strong> Av. das Flores, 350 - Jardim</p>
+          <p><strong>Dias:</strong> Quinta</p>
+          <p><strong>Horário:</strong> 9h às 17h</p>
+          <div class="card-footer">
+            <button class="btn-detalhes">Ver detalhes</button>
+            <i class="fas fa-heart favorito"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="feira-card">
+        <img src="assets/img/feiras-cadastradas/feira_3.jpg" alt="Feira Orgânica Saúde" class="feira-img">
+        <div class="feira-info">
+          <h2>Feira Orgânica Saúde</h2>
+          <p><strong>Categoria:</strong> Orgânicos</p>
+          <p><strong>Endereço:</strong> Praça da Saúde, 55 - Centro</p>
+          <p><strong>Dias:</strong> Sab</p>
+          <p><strong>Horário:</strong> 6h às 13h</p>
+          <div class="card-footer">
+            <button class="btn-detalhes">Ver detalhes</button>
+            <i class="fas fa-heart favorito"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="feira-card">
+        <img src="assets/img/feiras-cadastradas/feira_4.jpg" alt="Feira do Bairro Jardim" class="feira-img">
+        <div class="feira-info">
+          <h2>Feira do Parque Verde</h2>
+          <p><strong>Categoria:</strong> Artesanato</p>
+          <p><strong>Endereço:</strong> Av. das Palmeiras, 150</p>
+          <p><strong>Dias:</strong> Quinta</p>
+          <p><strong>Horário:</strong> 9h às 17h</p>
+          <div class="card-footer">
+            <button class="btn-detalhes">Ver detalhes</button>
+            <i class="fas fa-heart favorito"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="feira-card">
+        <img src="assets/img/feiras-cadastradas/feira_5.jpg" alt="Feira do Bairro Jardim" class="feira-img">
+        <div class="feira-info">
+          <h2>Feira do Parque Verde</h2>
+          <p><strong>Categoria:</strong> Artesanato</p>
+          <p><strong>Endereço:</strong> Av. das Palmeiras, 150</p>
+          <p><strong>Dias:</strong> Quinta</p>
+          <p><strong>Horário:</strong> 9h às 17h</p>
+          <div class="card-footer">
+            <button class="btn-detalhes">Ver detalhes</button>
+            <i class="fas fa-heart favorito"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="feira-card">
+        <img src="assets/img/feiras-cadastradas/feira_6.jpeg" alt="Feira do Parque Verde" class="feira-img">
+        <div class="feira-info">
+          <h2>Feira do Parque Verde</h2>
+          <p><strong>Categoria:</strong> Artesanato</p>
+          <p><strong>Endereço:</strong> Av. das Palmeiras, 150</p>
+          <p><strong>Dias:</strong> Quinta</p>
+          <p><strong>Horário:</strong> 9h às 17h</p>
+          <div class="card-footer">
+            <button class="btn-detalhes">Ver detalhes</button>
+            <i class="fas fa-heart favorito"></i>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer" role="contentinfo">
+        <div class="container footer__inner">
+            <p>© <span id="ano">2025</span> Feira Maps - Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
